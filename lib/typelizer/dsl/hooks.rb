@@ -45,12 +45,13 @@ module Typelizer
       module Builder
         def hook(*methods, multi: false)
           methods.each do |method|
-            define_method(method) do |name = nil, *args, **kwargs, &block|
+            define_method(method) do |*args, **kwargs, &block|
+              name = args.first
               if name
                 record_multi(name) if multi
                 consume_keyless_type(name)
               end
-              super(name, *args, **kwargs, &block)
+              super(*args, **kwargs, &block)
             end
           end
         end
