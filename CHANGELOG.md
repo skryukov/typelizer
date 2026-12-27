@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+### Fixed
+
+- Imports no longer include parts of string literals (`["In Progress", "Done"]`) or names with brackets and semicolons attached (`(TextBlock | ImageBlock)[]`). ([@vikashagarwal])
+
 ## [0.15.0] - 2026-11-16
 
 ### Changed
@@ -544,6 +548,7 @@ and this project adheres to [Semantic Versioning].
 [@rdavid1099]: https://github.com/rdavid1099
 [@skryukov]: https://github.com/skryukov
 [@ventsislaf]: https://github.com/ventsislaf
+[@vikashagarwal]: https://github.com/vikashagarwal
 [@visini]: https://github.com/visini
 
 [Unreleased]: https://github.com/skryukov/typelizer/compare/v0.15.0...HEAD
