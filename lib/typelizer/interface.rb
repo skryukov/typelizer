@@ -194,7 +194,7 @@ module Typelizer
     end
 
     def extract_typescript_types(type)
-      type.split(/[<>\[\],\s|]+/).reject(&:empty?)
+      type.gsub(/(["'])(?:\\.|.)*?\1/, "").split(/[<>\[\]()},;&\s|]+/).reject(&:empty?)
     end
 
     def global_type?(type)
