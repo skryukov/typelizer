@@ -47,7 +47,6 @@ jobs:
     strategy:
       matrix:
         ruby:
-          - "4.1"
           - "4.0"
           - "3.4"
           - "3.3"
@@ -57,7 +56,10 @@ jobs:
         panko:
           - "" # latest version the Ruby and Rails versions resolve to
         include:
-          # Panko 1.0 requires Ruby >= 3.4 and Rails >= 7.2
+          # Panko 1.0 requires Ruby >= 3.4 and Rails >= 7.2 (panko_serializer 0.8.5 does not compile on Ruby 4.1)
+          - ruby: "4.1"
+            panko: "~> 1.0"
+            rails: "~> 7.2.0"
           - ruby: "4.0"
             panko: "~> 1.0"
             rails: "~> 7.2.0"
